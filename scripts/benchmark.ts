@@ -28,12 +28,13 @@ const TEST_CASES: Record<string, TestCase> = {
   },
 };
 
-type Method = "dev-browser" | "playwright-skill" | "playwright-mcp" | "claude-code-native-chrome";
+type Method = "dev-browser" | "playwright-skill" | "playwright-mcp" | "playwriter" | "claude-code-native-chrome";
 
 const METHODS: Record<Method, string> = {
   "dev-browser": "use the dev browser",
   "playwright-skill": "use the playwright skill",
   "playwright-mcp": "use playwright mcp",
+  "playwriter": "use playwriter mcp",
   "claude-code-native-chrome": "use the browser",
 };
 
@@ -85,6 +86,25 @@ const METHOD_CONFIGS: Record<
           type: "stdio",
           command: "npx",
           args: ["-y", "@playwright/mcp@latest"],
+        },
+      },
+    },
+  },
+  "playwriter": {
+    plugins: {
+      enabledPlugins: {
+        "dev-browser@dev-browser-marketplace": false,
+        "playwright-skill@playwright-skill": false,
+        "example-skills@anthropic-agent-skills": false,
+      },
+      allowedMcpServers: [{ serverName: "playwriter" }],
+    },
+    mcp: {
+      mcpServers: {
+        playwriter: {
+          type: "stdio",
+          command: "npx",
+          args: ["-y", "playwriter@latest"],
         },
       },
     },
